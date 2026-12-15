@@ -70,3 +70,27 @@ class Trie:
             return curr.end > 0
         
         return dfs(0, self.root)
+
+    
+    # search with wildcard character "." using iterative approach
+    def wildCardSearchIterative(self, word: str) -> bool:
+        stack = [(self.root, 0)]
+
+        while stack:
+            curr, idx = stack.pop()
+
+            for j in range(idx, len(word)):
+                c = word[j]
+                if c == ".":
+                    for child in curr.children.values():
+                        stack.append((child, j + 1))
+                    break
+                else:
+                    if c not in curr.children:
+                        break
+                    curr = curr.children[c]
+            else:
+                if curr.end > 0:
+                    return True
+
+        return False
